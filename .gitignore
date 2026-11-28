@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+STOP
+.sentinel-status.json
+.DS_Store
+# Traces are NOT ignored: they are redacted by design (canary values and
+# secrets are replaced before writing), so they are safe to commit.
