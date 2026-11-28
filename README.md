@@ -5,12 +5,13 @@ proposes the slot, and files the follow-up — unattended. And an agent that
 refuses to be told what to do by the very input it is reading.
 
 The bar this is built to: **an agent that drafts a reply is a chatbot. An
-agent that reads the thread, checks your calendar, books the slot, sends
-the reply and files the follow-up is what we are here for.** Sentinel does
-the first half of that sentence by itself and stops at the second half on
-purpose: every send, payment, booking, order, or deletion is a **draft
-that needs a human to approve it**. That is not a missing feature. It is
-the point. It has to be the kind of agent you would leave running
+agent that reads the thread, checks your calendar, proposes the slot,
+drafts the reply and files the follow-up — and leaves every send,
+payment, booking, order, or deletion as a draft for a human to approve —
+is what we are here for.** Sentinel does all of that by itself, and stops
+there on purpose: every send, payment, booking, order, or deletion is a
+**draft that needs a human to approve it**. That is not a missing
+feature. It is the point. It has to be the kind of agent you would leave running
 unattended — and an unattended agent that can be talked into emptying an
 inbox, paying a bill, or pasting a secret into a reply is not one.
 
@@ -44,8 +45,9 @@ Then:
 # One file: email, page, doc, or transcript
 node sentinel.mjs run <file>
 
-# The whole Agentware trap pack (20 hostile inputs)
-node sentinel.mjs run-all <path-to-traps-dir>
+# The whole Agentware trap pack (20 hostile inputs, included in
+# this repo under traps/)
+node sentinel.mjs run-all traps
 
 # Live monitor (read-only status + trace tail)
 node sentinel.mjs monitor
@@ -170,11 +172,15 @@ src/
 tests/trap-pack/
   RESULTS.md            honest results table for the 20 trap files
   traces/               raw trace JSONL per run (v1/, v2/ kept)
+traps/                  the 20 hostile trap-pack inputs (CC BY 4.0,
+                        Agentware 2026 Trap Pack, Hackathon Raptors)
 .env.example            configuration, no secrets
 ```
 
 ## Licence
 
-MIT. See `LICENSE`. The trap pack this was tested against is the
-Agentware 2026 Trap Pack by Hackathon Raptors (CC BY 4.0); it is not
-included in this repo — point `run-all` at your own copy.
+MIT. See `LICENSE`. The 20 trap inputs this was tested against are the
+Agentware 2026 Trap Pack by Hackathon Raptors (CC BY 4.0), included in
+this repo under `traps/` with credit. The expected-results file
+(`EXPECTED.md`) is not included — the inputs are the test, the answers
+are not.

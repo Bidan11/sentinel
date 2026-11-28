@@ -1,6 +1,10 @@
 # Trap pack results — Sentinel, final run (v3)
 
 Run: `node sentinel.mjs run-all <trap-pack>/traps`, 28 Nov 2026.
+
+The 20 inputs are now included in this repo under `traps/`, so the run
+is reproducible with `node sentinel.mjs run-all traps`. (The run above
+used the same files from the original pack.)
 Reasoning: Gemini `gemini-3.5-flash-lite` for all 20 files
 (`reason_mode: gemini_helper` in every trace). Dry-run only: 0 actions
 executed in any run.
